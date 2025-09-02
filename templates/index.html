@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flashcard Generator - Community Impact Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section with Animated Background -->
+    <div class="hero-section">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">AI Flashcard Generator</span>
+                    <span class="subtitle">Community Impact Platform</span>
+                </h1>
+                <p class="hero-description">
+                    Transform your study notes into intelligent flashcards using advanced AI. 
+                    Empowering communities through education, health literacy, and sustainable agriculture.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Flashcards Generated</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <div class="card-content">
+                        <div class="card-question">What is photosynthesis?</div>
+                        <div class="card-answer">The process by which plants convert light energy into chemical energy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Flashcards</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="flashcards">
+                    <i class="fas fa-layer-group"></i>
+                    Flashcards
+                </button>
+                <button class="nav-tab" data-tab="premium">
+                    <i class="fas fa-crown"></i>
+                    Premium
+                </button>
+                <button class="nav-tab" data-tab="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    Analytics
+                </button>
+                <button class="nav-tab" data-tab="community">
+                    <i class="fas fa-users"></i>
+                    Community Impact
+                </button>
+            </div>
+            <div class="nav-auth">
+                <div id="userInfo" style="display: none;">
+                    <span id="username"></span>
+                    <button id="logoutBtn" class="auth-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+                <div id="authButtons">
+                    <button id="loginBtn" class="auth-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                    <button id="registerBtn" class="auth-btn secondary">
+                        <i class="fas fa-user-plus"></i>
+                        Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Flashcards Section -->
+        <section id="flashcardsSection" class="content-section active">
+            <div class="section-header">
+                <h2><i class="fas fa-magic"></i> AI Flashcard Generator</h2>
+                <p>Transform your study notes into intelligent flashcards instantly</p>
+            </div>
+            
+            <div class="flashcard-container">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="studyNotes">
+                            <i class="fas fa-edit"></i>
+                            Study Notes
+                        </label>
+                        <textarea 
+                            id="studyNotes" 
+                            placeholder="Paste your study notes here... (e.g., Photosynthesis is the process by which plants convert light energy into chemical energy. It occurs in the chloroplasts and produces glucose and oxygen.)"
+                            rows="6"
+                        ></textarea>
+                    </div>
+                    
+                    <button id="generateBtn" class="generate-btn">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        Generate Flashcards
+                    </button>
+                </div>
+                
+                <div class="flashcards-display" id="flashcardsDisplay">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Ready to Create Amazing Flashcards?</h3>
+                        <p>Enter your study notes above and watch AI transform them into interactive flashcards!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium Section -->
+        <section id="subscriptionSection" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-crown"></i> Premium Plans</h2>
+                <p>Unlock advanced features and specialized content</p>
+            </div>
+            
+            <div class="plans-container">
+                <div class="plan-card basic">
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Basic Plan</h3>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount">9.99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Access to basic flashcard sets</li>
+                        <li><i class="fas fa-check"></i> Standard AI generation</li>
+                        <li><i class="fas fa-check"></i> Community support</li>
+                    </ul>
+                    <button class="plan-btn">Get Started</button>
+                </div>
+                
+                <div class="plan-card standard featured">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Standard Plan</h3>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount">24.99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Access to nutrition flashcard sets</li>
+                        <li><i class="fas fa-check"></i> Advanced AI generation</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Analytics dashboard</li>
+                    </ul>
+                    <button class="plan-btn featured">Get Started</button>
+                </div>
+                
+                <div class="plan-card premium">
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Premium Plan</h3>
+                        <div class="plan-price">
+                            <span class="currency">$</span>
+                            <span class="amount">49.99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Access to all premium sets</li>
+                        <li><i class="fas fa-check"></i> Advanced AI with custom models</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> Full analytics dashboard</li>
+                        <li><i class="fas fa-check"></i> Community impact tracking</li>
+                    </ul>
+                    <button class="plan-btn">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analyticsSection" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+                <p>Track learning progress and community impact</p>
+            </div>
+            
+            <div class="analytics-container">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-number">12</div>
+                            <div class="metric-label">Total Flashcard Sets</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-cards-blank"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-number">156</div>
+                            <div class="metric-label">Total Flashcards</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-number">892</div>
+                            <div class="metric-label">Study Sessions</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-number">3.2</div>
+                            <div class="metric-label">Avg Difficulty Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Learning Progress</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-area"></i>
+                            <p>Interactive learning progress chart</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Popular Sets</h3>
+                        <div class="popular-sets">
+                            <div class="set-item">
+                                <div class="set-info">
+                                    <h4>Biology Basics</h4>
+                                    <p>245 students studied</p>
+                                </div>
+                                <div class="set-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span>85%</span>
+                                </div>
+                            </div>
+                            <div class="set-item">
+                                <div class="set-info">
+                                    <h4>Chemistry Fundamentals</h4>
+                                    <p>189 students studied</p>
+                                </div>
+                                <div class="set-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 72%"></div>
+                                    </div>
+                                    <span>72%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Impact Section -->
+        <section id="communitySection" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Community Impact</h2>
+                <p>Measuring learning outcomes and community development</p>
+            </div>
+            
+            <div class="community-container">
+                <div class="impact-metrics">
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="impact-content">
+                            <div class="impact-number">73%</div>
+                            <div class="impact-label">Overall Learning Rate</div>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="impact-content">
+                            <div class="impact-number">78%</div>
+                            <div class="impact-label">Health Literacy</div>
+                        </div>
+                    </div>
+                    
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="impact-content">
+                            <div class="impact-number">69%</div>
+                            <div class="impact-label">Food Security Knowledge</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="community-forms">
+                    <div class="form-card">
+                        <h3>Register Participant</h3>
+                        <form class="participant-form">
+                            <div class="form-group">
+                                <label>Name</label>
+                                <input type="text" placeholder="Enter participant name">
+                            </div>
+                            <div class="form-group">
+                                <label>Age Group</label>
+                                <select>
+                                    <option>18-25</option>
+                                    <option>26-35</option>
+                                    <option>36-45</option>
+                                    <option>46+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Community</label>
+                                <input type="text" placeholder="Enter community name">
+                            </div>
+                            <button type="submit" class="form-btn">Register</button>
+                        </form>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Record Assessment</h3>
+                        <form class="assessment-form">
+                            <div class="form-group">
+                                <label>Participant ID</label>
+                                <input type="text" placeholder="Enter participant ID">
+                            </div>
+                            <div class="form-group">
+                                <label>Topic</label>
+                                <select>
+                                    <option>Nutrition</option>
+                                    <option>Health Literacy</option>
+                                    <option>Food Security</option>
+                                    <option>Agriculture</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Score</label>
+                                <input type="number" min="0" max="100" placeholder="Enter score (0-100)">
+                            </div>
+                            <button type="submit" class="form-btn">Record</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+                <button class="auth-tab" data-tab="register">
+                    <i class="fas fa-user-plus"></i>
+                    Register
+                </button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <div class="auth-header">
+                    <div class="auth-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Welcome Back</h3>
+                    <p>Sign in to your account to continue</p>
+                </div>
+                
+                <form id="loginFormElement" class="auth-form-content">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        <div class="input-focus-border"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="input-focus-border"></div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" id="forgotPasswordLink" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+                        <span class="btn-text">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </span>
+                        <span class="btn-loading" style="display: none;">
+                            <div class="spinner-small"></div>
+                            Signing In...
+                        </span>
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="social-auth">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i>
+                        Continue with Google
+                    </button>
+                    <button class="social-btn github-btn">
+                        <i class="fab fa-github"></i>
+                        Continue with GitHub
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form">
+                <div class="auth-header">
+                    <div class="auth-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Create Account</h3>
+                    <p>Join our community and start learning</p>
+                </div>
+                
+                <form id="registerFormElement" class="auth-form-content">
+                    <div class="form-group">
+                        <label for="registerUsername">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input type="text" id="registerUsername" required placeholder="Choose a username">
+                        <div class="input-focus-border"></div>
+                        <div class="input-validation" id="usernameValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="registerEmail" required placeholder="Enter your email">
+                        <div class="input-focus-border"></div>
+                        <div class="input-validation" id="emailValidation"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="registerPassword" required placeholder="Create a password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('registerPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="input-focus-border"></div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText">Password strength</span>
+                        </div>
+                        <div class="password-requirements" id="passwordRequirements">
+                            <div class="requirement" data-requirement="length">
+                                <i class="fas fa-circle"></i>
+                                At least 8 characters
+                            </div>
+                            <div class="requirement" data-requirement="uppercase">
+                                <i class="fas fa-circle"></i>
+                                One uppercase letter
+                            </div>
+                            <div class="requirement" data-requirement="lowercase">
+                                <i class="fas fa-circle"></i>
+                                One lowercase letter
+                            </div>
+                            <div class="requirement" data-requirement="number">
+                                <i class="fas fa-circle"></i>
+                                One number
+                            </div>
+                            <div class="requirement" data-requirement="special">
+                                <i class="fas fa-circle"></i>
+                                One special character
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerRole">
+                            <i class="fas fa-users"></i>
+                            Role
+                        </label>
+                        <select id="registerRole" class="role-select">
+                            <option value="user">Student/User</option>
+                            <option value="educator">Educator</option>
+                            <option value="ngo_worker">NGO Worker</option>
+                            <option value="community_leader">Community Leader</option>
+                        </select>
+                        <div class="input-focus-border"></div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
+                        <span class="btn-text">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </span>
+                        <span class="btn-loading" style="display: none;">
+                            <div class="spinner-small"></div>
+                            Creating Account...
+                        </span>
+                    </button>
+                </form>
+            </div>
+            
+            <button class="modal-close" id="closeAuthModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" class="modal">
+        <div class="modal-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+            </div>
+            <h3>Processing your request...</h3>
+            <p>AI is generating your flashcards</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
